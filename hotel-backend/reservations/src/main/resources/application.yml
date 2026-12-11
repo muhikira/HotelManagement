@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: reservations
+  datasource:
+    url: ${HOTEL_DB_URL:jdbc:postgresql://localhost:5432/reservations}
+    username: ${HOTEL_DB_USER:reservations}
+    password: ${HOTEL_DB_PASSWORD:reservations}
+  kafka:
+    bootstrap-servers: ${HOTEL_KAFKA_SERVERS:localhost:9092}
+    admin:
+      fail-fast: false
+    producer:
+      acks: all
+      properties:
+        max.block.ms: 3000
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+server:
+  port: ${PORT:8081}
+  address: ${BIND_ADDRESS:127.0.0.1}
+hotel:
+  reservation-topic: ${HOTEL_RESERVATION_TOPIC:hotel.reservations.events.v1}
+  outbox-delay-ms: 250

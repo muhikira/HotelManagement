@@ -1,0 +1,6 @@
+CREATE ROLE reservations LOGIN PASSWORD 'reservations';
+CREATE ROLE arrivals LOGIN PASSWORD 'arrivals';
+CREATE DATABASE reservations OWNER reservations;
+CREATE DATABASE arrivals OWNER arrivals;
+REVOKE CONNECT ON DATABASE reservations FROM PUBLIC;
+REVOKE CONNECT ON DATABASE arrivals FROM PUBLIC;

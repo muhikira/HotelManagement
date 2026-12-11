@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: arrivals
+  datasource:
+    url: ${HOTEL_DB_URL:jdbc:postgresql://localhost:5432/arrivals}
+    username: ${HOTEL_DB_USER:arrivals}
+    password: ${HOTEL_DB_PASSWORD:arrivals}
+  kafka:
+    bootstrap-servers: ${HOTEL_KAFKA_SERVERS:localhost:9092}
+    consumer:
+      group-id: arrivals-v1
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: record
+server:
+  port: ${PORT:8082}
+  address: ${BIND_ADDRESS:127.0.0.1}
+hotel:
+  reservation-topic: ${HOTEL_RESERVATION_TOPIC:hotel.reservations.events.v1}

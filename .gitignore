@@ -1,0 +1,14 @@
+
+.idea/
+node_modules/
+target/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+
+.project
+.classpath
+.settings/
+.shots/
